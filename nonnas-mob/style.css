@@ -1,0 +1,92 @@
+@font-face { font-family: "Inter"; src: url("img/inter.woff") format("woff"); font-weight: 500; font-display: swap; }
+
+:root {
+  --ink: #2a1b20;
+  --soft: #6b5560;
+  --cream: #fff3dc;
+  --paper: #fffaf0;
+  --wine: #7a1a2e;
+  --wine-dark: #4d0f1d;
+  --gold: #ffc94d;
+  --green: #1f7a4a;
+  --line: #e6d3b1;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 500 1.0625rem/1.65 "Inter", system-ui, sans-serif;
+  font-synthesis: none;
+}
+a { color: var(--wine); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* The sign on top, as in the game */
+.sign {
+  background: var(--wine);
+  border-bottom: 4px solid var(--gold);
+  padding: max(0.75rem, env(safe-area-inset-top)) 1.25rem 0.75rem;
+}
+.sign-in { max-width: 46rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1.25rem; flex-wrap: wrap; }
+.sign img { width: 84px; }
+.sign nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.sign nav a { color: var(--cream); text-decoration: none; padding: 0.5rem 0; }
+.sign nav a:hover { text-decoration: underline; }
+.sign nav a[aria-current] { color: var(--gold); }
+
+main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5rem; text-wrap: balance; }
+h2 { font-size: 1.35rem; line-height: 1.3; color: var(--wine); margin: 2.75rem 0 0.75rem; text-wrap: balance; }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.2rem; }
+li { margin-bottom: 0.4rem; }
+.note { color: var(--soft); }
+
+/* Rosa says it short */
+.says { display: grid; grid-template-columns: 130px 1fr; align-items: end; gap: 1.25rem; margin: 2rem 0 0; }
+.bubble { background: var(--paper); border-radius: 14px; padding: 0.5rem; margin-bottom: 1rem; box-shadow: 0 3px 0 var(--line); }
+.bubble div { border: 2px dashed #b8404f; border-radius: 9px; padding: 1rem 1.15rem; }
+.bubble p:last-child, .bubble ul:last-child { margin-bottom: 0; }
+
+.table { overflow-x: auto; margin: 0 0 1rem; }
+table { border-collapse: collapse; width: 100%; background: var(--paper); }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border: 1px solid var(--line); }
+th { font-weight: 500; color: var(--wine); }
+
+details { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 0.6rem; }
+summary { cursor: pointer; padding: 0.85rem 1.1rem; }
+summary:focus-visible { outline: 3px solid var(--green); border-radius: 10px; }
+details > :not(summary) { margin-left: 1.1rem; margin-right: 1.1rem; }
+
+.mail { display: inline-block; background: var(--green); color: #fff; text-decoration: none; border-radius: 10px; padding: 0.8rem 1.3rem; box-shadow: 0 4px 0 #12502f; overflow-wrap: anywhere; }
+.mail:hover { background: #1a6b40; }
+.mail:active { transform: translateY(3px); box-shadow: 0 1px 0 #12502f; }
+
+footer { border-top: 1px solid var(--line); padding: 1.5rem 1.25rem 2.5rem; color: var(--soft); text-align: center; }
+
+/* Front page */
+.front { background: var(--wine); color: var(--cream); min-height: 100vh; display: flex; flex-direction: column; }
+.front main { flex: 1; display: grid; justify-items: center; align-content: center; text-align: center; padding-bottom: 0; }
+.front .logo { width: min(400px, 78vw); }
+.front .line { font-size: 1.2rem; max-width: 26rem; margin: 1.75rem 0; text-wrap: balance; }
+.front .rosa { width: min(270px, 60vw); margin-top: 2rem; }
+.doors { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.doors a { background: var(--cream); color: var(--ink); text-decoration: none; border-radius: 10px; padding: 0.75rem 1.25rem; box-shadow: 0 4px 0 var(--wine-dark); }
+.doors a:hover { background: #fff; }
+.front footer { background: var(--wine-dark); border-top: 4px solid var(--gold); color: var(--cream); }
+.front footer a { color: var(--gold); }
+
+@media (max-width: 34rem) {
+  table { font-size: 0.95rem; line-height: 1.45; }
+  th, td { padding: 0.55rem 0.6rem; }
+  .says { grid-template-columns: 1fr; gap: 0; }
+  .says img { width: 110px; order: 2; margin: 0 auto; }
+  .bubble { margin-bottom: 0.75rem; }
+}
+h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+strong { font-weight: 500; color: var(--wine); }
